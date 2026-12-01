@@ -9,7 +9,7 @@ HOMEPAGE="https://sonicde.org/"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="accessibility +admin +education +games +graphics +multimedia +network pim sdk +utils"
+IUSE="accessibility admin education games graphics multimedia network pim sdk utils"
 
 RDEPEND="
 	>=sonicde-base/sonicde-core-meta-${PV}:*

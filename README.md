@@ -33,10 +33,15 @@ Then emerge `sonicde-base/sonicde-meta` to install the desktop.
 ## Installing applications
 
 Use `emerge --ask sonicde-base/sonicde-core-meta` to install the core
-applications, including Ecco and Sonic Terminal. The
-`sonicde-base/sonicde-apps-meta` package also selects application groups through
-USE flags. You can emerge individual groups such as
-`sonicde-base/sonicde-graphics-meta` or `sonicde-base/sonicde-utils-meta` directly.
+applications, including Ecco and Sonic Terminal. Enable `share` on that package
+for Ecco's file-sharing actions or `webengine` for KDE Help Center and a Qt
+WebEngine browser.
+
+`sonicde-base/sonicde-apps-meta` installs the core applications by default. To
+include extra groups, enable their USE flags on that package. For example, add
+`sonicde-base/sonicde-apps-meta graphics utils` to your `package.use` configuration.
+You can also emerge individual groups such as `sonicde-base/sonicde-graphics-meta`
+or `sonicde-base/sonicde-utils-meta` directly.
 
 ## Using newer Plasma
 

@@ -20,8 +20,8 @@ COMMON_DEPEND="
 	x11-libs/xcb-util-renderutil
 	x11-libs/xcb-util-image
 	x11-libs/libxcb
-	media-video/pipewire:=
-	dev-libs/libei
+	>=media-video/pipewire-1.6.0:=
+	>=dev-libs/libei-1.6.0
 	>=dev-qt/qtbase-${QTMIN}:6=[cups,dbus,gui,widgets]
 	>=dev-qt/qtdeclarative-${QTMIN}:6[widgets]
 	>=sonicde-frameworks/sonic-frameworks-core-addons-${KFMIN}:6[dbus]

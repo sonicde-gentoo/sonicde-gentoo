@@ -9,7 +9,7 @@ HOMEPAGE="https://sonicde.org/"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
-IUSE="+share +webengine"
+IUSE="share webengine"
 
 RDEPEND="
 	>=sonicde-base/sonic-ecco-${PV}:6

@@ -36,7 +36,8 @@ def latest_release():
 def kpmcore_dependency(version):
     text = (PACKAGE / f'sonic-partition-manager-{version}.ebuild').read_text()
     depend = re.search(r'^DEPEND="([^"]*)"', text, re.M).group(1)
-    atoms = [token for token in depend.split() if 'sys-libs/kpmcore' in token]
+    atoms = [token for token in depend.split()
+             if 'sys-libs/kpmcore' in token or 'sonicde-base/sonic-partition-manager-core' in token]
     if len(atoms) != 1:
         raise AssertionError(f'Expected one KPMcore build dependency: {atoms}')
     if not re.search(r'^RDEPEND="\$\{DEPEND\}', text, re.M):
@@ -46,31 +47,42 @@ def kpmcore_dependency(version):
 
 class PartitionManagerDependencies(unittest.TestCase):
     def test_source_minimums_and_subslot_tracking(self):
-        # These sources accept the release branch beginning with 26.07 RCs.
+        # 26.08.x builds against sys-libs/kpmcore; 26.12.0+ builds against
+        # sonicde-base/sonic-partition-manager-core.
         for version in release_versions():
             with self.subTest(version=version):
                 atom = Atom(kpmcore_dependency(version))
-                self.assertEqual(str(atom), '>=sys-libs/kpmcore-26.07:6=')
                 self.assertEqual(atom.slot_operator, '=')
-                self.assertTrue(match_from_list(atom.without_slot, ['sys-libs/kpmcore-26.08.1']))
-                self.assertFalse(match_from_list(atom.without_slot, ['sys-libs/kpmcore-25.12.3']))
+                if version != '9999' and vercmp(version, '26.12.0') < 0:
+                    self.assertEqual(str(atom), '>=sys-libs/kpmcore-26.07:6=')
+                    self.assertTrue(match_from_list(atom.without_slot, ['sys-libs/kpmcore-26.08.1']))
+                    self.assertFalse(match_from_list(atom.without_slot, ['sys-libs/kpmcore-25.12.3']))
+                else:
+                    self.assertEqual(str(atom), '>=sonicde-base/sonic-partition-manager-core-26.12.0:6=')
+                    self.assertTrue(match_from_list(
+                        atom.without_slot, ['sonicde-base/sonic-partition-manager-core-26.12.0']))
+                    self.assertFalse(match_from_list(
+                        atom.without_slot, ['sonicde-base/sonic-partition-manager-core-26.08.3']))
         atom = Atom(kpmcore_dependency(latest_release())).without_slot
-        self.assertFalse(match_from_list(atom, ['sys-libs/kpmcore-26.04.3']))
-        self.assertTrue(match_from_list(atom, ['sys-libs/kpmcore-26.07.90']))
+        self.assertFalse(match_from_list(atom, ['sonicde-base/sonic-partition-manager-core-26.08.3']))
+        self.assertTrue(match_from_list(atom, ['sonicde-base/sonic-partition-manager-core-26.12.0']))
 
     def test_resolver_installs_or_upgrades_kpmcore_before_partition_manager(self):
         manager = 'sonicde-base/sonic-partition-manager-' + latest_release()
         dependency = kpmcore_dependency(latest_release())
         ebuilds = {
             manager: {'EAPI': '8', 'SLOT': '6', 'DEPEND': dependency, 'RDEPEND': dependency},
-            'sys-libs/kpmcore-26.04.3': {'EAPI': '8', 'SLOT': '6/10'},
-            'sys-libs/kpmcore-26.08.1': {'EAPI': '8', 'SLOT': '6/10'},
+            'sonicde-base/sonic-partition-manager-core-26.08.3': {'EAPI': '8', 'SLOT': '6/13'},
+            'sonicde-base/sonic-partition-manager-core-26.12.0': {'EAPI': '8', 'SLOT': '6/14'},
         }
-        for installed_version in (None, '26.04.3', '26.08.1'):
+        for installed_version in (None, '26.08.3', '26.12.0'):
             with self.subTest(installed=installed_version), tempfile.TemporaryDirectory(dir=scratch_dir()) as prefix:
                 installed = {}
                 if installed_version:
-                    installed[f'sys-libs/kpmcore-{installed_version}'] = {'EAPI': '8', 'SLOT': '6/10'}
+                    slot = '6/13' if installed_version == '26.08.3' else '6/14'
+                    installed[f'sonicde-base/sonic-partition-manager-core-{installed_version}'] = {
+                        'EAPI': '8', 'SLOT': slot,
+                    }
                 with patch.dict(os.environ, {
                     'PKGDIR': str(Path(prefix) / 'pkgdir'),
                     'PORTAGE_GNUPGHOME': str(Path(prefix) / 'gnupg'),
@@ -84,8 +96,8 @@ class PartitionManagerDependencies(unittest.TestCase):
                     )
                 try:
                     expected = [manager]
-                    if installed_version != '26.08.1':
-                        expected.insert(0, 'sys-libs/kpmcore-26.08.1')
+                    if installed_version != '26.12.0':
+                        expected.insert(0, 'sonicde-base/sonic-partition-manager-core-26.12.0')
                     case = ResolverPlaygroundTestCase(
                         ['=' + manager], success=True, mergelist=expected,
                     )

@@ -9,9 +9,9 @@ HOMEPAGE="https://sonicde.org/"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
-IUSE="+cdrom +ffmpeg gstreamer"
+IUSE="+cdrom +ffmpeg"
 
-# Dragon Player requires the Wayland backend of KWindowSystem.
+# Dragon Player and Kamoso require Wayland.
 RDEPEND="
 	>=kde-apps/juk-${PV}:*
 	>=kde-apps/kdenlive-${PV}:*
@@ -27,5 +27,4 @@ RDEPEND="
 		>=kde-apps/libkcddb-${PV}:*
 	)
 	ffmpeg? ( >=kde-apps/ffmpegthumbs-${PV}:* )
-	gstreamer? ( >=kde-apps/kamoso-${PV}:* )
 "

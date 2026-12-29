@@ -11,8 +11,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 IUSE="color-management scanner +webengine"
 
+# Gwenview requires Qt Wayland.
 RDEPEND="
-	>=kde-apps/gwenview-${PV}:*
 	>=kde-apps/kamera-${PV}:*
 	>=kde-apps/kcolorchooser-${PV}:*
 	>=kde-apps/kdegraphics-mobipocket-${PV}:*

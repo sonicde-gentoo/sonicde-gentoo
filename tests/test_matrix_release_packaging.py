@@ -211,7 +211,7 @@ class MatrixReleasePackaging(unittest.TestCase):
 
     def test_metapackage_uses_the_new_sonic_providers(self):
         text = release('sonicde-meta').read_text()
-        self.assertIn('FRAMEWORKS_MIN=6.31.0', text)
+        self.assertIn('FRAMEWORKS_MIN=6.33.0', text)
         for name, original in NEW_PACKAGES.items():
             with self.subTest(package=name):
                 self.assertIn('sonicde-base/' + name, text)

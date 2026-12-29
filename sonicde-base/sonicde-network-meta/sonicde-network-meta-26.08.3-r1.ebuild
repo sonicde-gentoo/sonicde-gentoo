@@ -31,7 +31,7 @@ RDEPEND="
 	zeroconf? (
 		>=kde-apps/krdc-${PV}:*
 		>=kde-apps/krfb-${PV}:*
-		>=kde-misc/kdeconnect-${PV}:*
+		>=sonicde-base/sonic-connect-${PV}:6
 		>=net-misc/kio-zeroconf-${PV}:*
 	)
 "

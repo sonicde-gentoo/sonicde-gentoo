@@ -12,6 +12,7 @@ KEYWORDS="~amd64 ~arm64 ~ppc64 ~x86"
 IUSE="7zip gpg kwallet lrz rar +webengine"
 
 # KClock requires the Wayland backend of KWindowSystem.
+# Yakuake requires Qt Wayland and is replaced by SonicDE's built-in Terminal Panel.
 RDEPEND="
 	>=app-cdr/dolphin-plugins-mountiso-${PV}:*
 	>=app-cdr/isoimagewriter-${PV}:*
@@ -30,7 +31,6 @@ RDEPEND="
 	>=kde-apps/kteatime-${PV}:*
 	>=kde-apps/ktimer-${PV}:*
 	>=kde-apps/sweeper-${PV}:*
-	>=kde-apps/yakuake-${PV}:*
 	>=kde-misc/kweather-${PV}:*
 	>=kde-misc/markdownpart-${PV}:*
 	>=sonicde-base/sonic-partition-manager-${PV}:6

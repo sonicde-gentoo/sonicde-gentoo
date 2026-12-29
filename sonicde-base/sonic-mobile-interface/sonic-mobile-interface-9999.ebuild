@@ -3,6 +3,9 @@
 
 EAPI=8
 
+KFMIN=6.30.0
+QTMIN=6.11.0
+KDE_CATV=$(ver_cut 1-3)
 inherit ecm sonic
 
 DESCRIPTION="SonicDE component sonic-mobile-interface"
@@ -16,13 +19,40 @@ LICENSE="GPL-2+"
 SLOT="6"
 
 RDEPEND="
-	>=dev-qt/qtbase-6.8:6[dbus,gui,widgets]
-	>=dev-qt/qtdeclarative-6.8:6
-	sonicde-base/sonic-pipewire
-	sonicde-base/sonic-win
-	sonicde-frameworks/sonic-frameworks-cmake-modules
-	sonicde-frameworks/sonic-frameworks-modemmanager
-	sonicde-frameworks/sonic-frameworks-networkmanager
-	sonicde-frameworks/sonic-frameworks-quick-ui-addons
+	>=sonicde-base/sonic-workspace-${KDE_CATV}:6
+	>=sonicde-base/sonic-screen-library-${KDE_CATV}:6
+	>=sonicde-base/sonic-activities-${KDE_CATV}:6
+	>=sonicde-base/sonic-interface-libraries-${KDE_CATV}:6=
+	x11-libs/libxcb
+	virtual/libudev:=
+	media-libs/libepoxy
+	>=dev-qt/qtsensors-${QTMIN}:6
+	dev-libs/qcoro[dbus,qml]
+	>=sonicde-frameworks/sonic-frameworks-windowsystem-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-settings-utils-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-settings-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-progress-ui-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-package-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-notifications-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-keybind-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-io-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-internationalization-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-device-integration-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-dbus-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-data-models-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-core-addons-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-app-info-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-auth-${KFMIN}:6
+	>=dev-qt/qtbase-${QTMIN}:6[dbus,gui,widgets]
+	>=dev-qt/qtdeclarative-${QTMIN}:6=
+	>=dev-qt/qtmultimedia-${QTMIN}:6
+	>=sonicde-base/sonic-keyboard-6.8.2:6
+	>=sonicde-base/sonic-silver-${KDE_CATV}:6
+	>=sonicde-base/sonic-win-${KDE_CATV}:6=
+	>=sonicde-frameworks/sonic-frameworks-cmake-modules-${KFMIN}:0
+	>=sonicde-frameworks/sonic-frameworks-logging-6.31.0:6
+	>=sonicde-frameworks/sonic-frameworks-modemmanager-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-networkmanager-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-quick-ui-addons-0.6:6
 "
 DEPEND="${RDEPEND}"

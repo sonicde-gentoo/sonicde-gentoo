@@ -19,6 +19,7 @@ DEPEND="
 	>=sonicde-frameworks/sonic-frameworks-core-addons-${KFMIN}:6
 	>=sonicde-frameworks/sonic-frameworks-internationalization-${KFMIN}:6
 	>=sonicde-frameworks/sonic-frameworks-keyring-${KFMIN}:6
+	>=sonicde-frameworks/sonic-frameworks-settings-${KFMIN}:6
 	>=sonicde-frameworks/sonic-frameworks-widgets-addons-${KFMIN}:6
 "
 RDEPEND="${DEPEND}"

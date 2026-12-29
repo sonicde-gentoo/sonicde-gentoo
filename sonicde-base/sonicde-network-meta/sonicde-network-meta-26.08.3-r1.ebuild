@@ -23,7 +23,6 @@ RDEPEND="
 	dropbox? ( >=kde-apps/dolphin-plugins-dropbox-${PV}:* )
 	samba? ( >=kde-apps/kdenetwork-filesharing-${PV}:* )
 	webengine? (
-		>=sonicde-base/sonic-accounts-integration-${PV}:6
 		>=kde-apps/kaccounts-providers-${PV}:*
 		>=kde-apps/signon-kwallet-extension-${PV}:*
 		>=net-im/neochat-${PV}
@@ -31,7 +30,6 @@ RDEPEND="
 	zeroconf? (
 		>=kde-apps/krdc-${PV}:*
 		>=kde-apps/krfb-${PV}:*
-		>=sonicde-base/sonic-connect-${PV}:6
 		>=net-misc/kio-zeroconf-${PV}:*
 	)
 "

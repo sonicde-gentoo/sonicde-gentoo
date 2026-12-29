@@ -24,15 +24,22 @@ RDEPEND="
 	dev-perl/XML-Parser
 	!${CATEGORY}/${PN}:5
 	!kde-plasma/khotkeys:5
+	>=sonicde-base/sonic-accounts-integration-26.08.3:${SLOT}
 	>=sonicde-base/sonic-activity-manager-daemon-${BASE_MIN}:${SLOT}
+	>=sonicde-base/sonic-connect-26.12.0:${SLOT}
 	>=sonicde-base/sonic-terminal-tools-${BASE_MIN}:${SLOT}
-	>=sonicde-base/sonic-terminal-26.04.3.1:${SLOT}
+	>=sonicde-base/sonic-terminal-26.08.3:${SLOT}
+	>=sonicde-base/sonic-text-editor-26.12.0:${SLOT}
+	>=sonicde-frameworks/sonic-frameworks-bookmarks-edit-26.12.0:${SLOT}
 	>=sonicde-base/sonic-decoration-${BASE_MIN}:${SLOT}
 	>=sonicde-base/sonic-workspace-addons-${BASE_MIN}:${SLOT}
 	>=sonicde-frameworks/sonic-frameworks-root-shell-${FRAMEWORKS_MIN}
 	>=sonicde-base/sonic-desktop-interface-${BASE_MIN}
 	>=sonicde-base/sonic-keybind-daemon-${BASE_MIN}:${SLOT}
+	>=sonicde-base/sonic-partition-manager-26.08.3:${SLOT}
+	>=sonicde-base/sonic-partition-manager-core-26.12.0:${SLOT}
 	>=sonicde-base/sonic-system-info-${BASE_MIN}:${SLOT}
+	>=sonicde-base/sonic-system-log-26.08.3:${SLOT}
 	>=kde-plasma/systemsettings-${BASE_MIN}:${SLOT}
 	>=sonicde-base/sonic-launcher-menu-edit-${BASE_MIN}:${SLOT}
 	>=sonicde-base/sonic-night-light-${BASE_MIN}:${SLOT}
@@ -75,14 +82,17 @@ RDEPEND="
 	)
 	display-manager? ( >=sonicde-base/sonic-login-manager-${BASE_MIN}:${SLOT}[systemd=] )
 	elogind? ( sys-auth/elogind[pam] )
-	file-manager? ( >=sonicde-base/sonic-ecco-26.04.3.2:${SLOT} )
+	file-manager? ( >=sonicde-base/sonic-ecco-26.08.3:${SLOT} )
 	gtk? (
 		>=sonicde-base/sonic-silver-gtk-${BASE_MIN}:${SLOT}
 		>=sonicde-base/sonic-gtk-theme-bridge-${BASE_MIN}:${SLOT}
 		sys-apps/xdg-desktop-portal-gtk
 		x11-misc/appmenu-gtk-module
 	)
-	kwallet? ( >=sonicde-frameworks/sonic-frameworks-keyring-pam-${BASE_MIN}:${SLOT} )
+	kwallet? (
+		>=sonicde-frameworks/sonic-frameworks-keyring-pam-${BASE_MIN}:${SLOT}
+		>=sonicde-base/sonic-keyring-manager-26.12.0:${SLOT}
+	)
 	networkmanager? (
 		>=sonicde-base/sonic-network-manager-${BASE_MIN}:${SLOT}
 		net-misc/networkmanager[elogind?,systemd?]

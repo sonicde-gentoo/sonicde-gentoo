@@ -12,10 +12,6 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 IUSE="share webengine"
 
 RDEPEND="
-	>=sonicde-base/sonic-ecco-${PV}:6
-	>=sonicde-base/sonic-terminal-${PV}:6
-	>=sonicde-base/sonic-text-editor-${PV}:6
-	>=sonicde-frameworks/sonic-frameworks-bookmarks-edit-${PV}:6
 	>=kde-apps/kdialog-${PV}:6
 	>=kde-apps/kfind-${PV}:6
 	share? ( sonicde-frameworks/sonic-frameworks-purpose:6 )

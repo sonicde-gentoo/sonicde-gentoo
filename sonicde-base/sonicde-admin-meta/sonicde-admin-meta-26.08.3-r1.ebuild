@@ -13,6 +13,5 @@ IUSE="+cron"
 
 RDEPEND="
 	>=app-admin/kio-admin-${PV}:*
-	>=sonicde-base/sonic-system-log-${PV}:6
 	cron? ( >=kde-apps/kcron-${PV}:* )
 "

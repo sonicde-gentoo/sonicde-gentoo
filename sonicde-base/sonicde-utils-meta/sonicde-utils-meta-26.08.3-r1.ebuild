@@ -9,7 +9,7 @@ HOMEPAGE="https://sonicde.org/"
 LICENSE="metapackage"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~x86"
-IUSE="7zip gpg kwallet lrz rar +webengine"
+IUSE="7zip gpg lrz rar +webengine"
 
 # KClock requires the Wayland backend of KWindowSystem.
 # Yakuake requires Qt Wayland and is replaced by SonicDE's built-in Terminal Panel.
@@ -22,7 +22,6 @@ RDEPEND="
 	>=dev-libs/kweathercore-${PV}:*
 	>=kde-apps/ark-${PV}:*
 	>=kde-apps/filelight-${PV}:*
-	>=sonicde-base/sonic-text-editor-${PV}:6
 	>=kde-apps/kbackup-${PV}:*
 	>=kde-apps/kcalc-${PV}:*
 	>=kde-apps/kcharselect-${PV}:*
@@ -33,10 +32,7 @@ RDEPEND="
 	>=kde-apps/sweeper-${PV}:*
 	>=kde-misc/kweather-${PV}:*
 	>=kde-misc/markdownpart-${PV}:*
-	>=sonicde-base/sonic-partition-manager-${PV}:6
-	>=sonicde-base/sonic-partition-manager-core-${PV}:6
 	gpg? ( >=kde-apps/kgpg-${PV}:* )
-	kwallet? ( >=sonicde-base/sonic-keyring-manager-${PV}:6 )
 	webengine? (
 		>=app-editors/ghostwriter-${PV}
 		>=kde-apps/kimagemapeditor-${PV}:*

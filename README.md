@@ -28,12 +28,11 @@ overlay. In `/etc/portage/package.accept_keywords/00-sonicde`:
 */*::sonicde
 ```
 
-Then emerge `sonicde-base/sonicde-meta` to install the desktop.
+Then emerge `sonicde-base/sonicde-meta` to install the desktop and SonicDE's core applications (including Ecco, Sonic Terminal, and Sonic Text Editor).
 
-## Installing applications
+## Installing extra applications
 
-Use `emerge --ask sonicde-base/sonicde-core-meta` to install the core
-applications, including Ecco and Sonic Terminal. Enable `share` on that package
+Use `emerge --ask sonicde-base/sonicde-core-meta` for extra KDE utility applications (such as KDialog and KFind). Enable `share` on that package
 for Ecco's file-sharing actions or `webengine` for KDE Help Center and a Qt
 WebEngine browser.
 

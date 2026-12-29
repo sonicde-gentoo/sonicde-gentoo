@@ -1,0 +1,13 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DESCRIPTION="File-free compatibility package for Sonic Frameworks Bookmarks Edit"
+HOMEPAGE="https://github.com/Sonic-DE/sonic-frameworks-bookmarks-edit"
+LICENSE="metapackage"
+SLOT="6/6-sonicde"
+IUSE="debug +handbook +man test"
+
+RESTRICT="!test? ( test )"
+RDEPEND="~sonicde-frameworks/sonic-frameworks-bookmarks-edit-${PV}:6[debug=,handbook=,man=,test=]"

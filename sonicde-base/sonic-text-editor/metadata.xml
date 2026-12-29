@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<bugs-to>https://github.com/Sonic-DE/sonic-text-editor/issues</bugs-to>
+		<remote-id type="github">Sonic-DE/sonic-text-editor</remote-id>
+	</upstream>
+	<use>
+		<flag name="filebrowser">Enable the file system browser plugin</flag>
+		<flag name="lspclient">Enable the Language Server Protocol (LSP) client plugin</flag>
+		<flag name="projects">Enable the project management plugin</flag>
+		<flag name="snippets">Enable the text snippets plugin</flag>
+		<flag name="sql">Enable the SQL database plugin</flag>
+	</use>
+</pkgmetadata>

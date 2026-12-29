@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">Sonic-DE/sonic-connect</remote-id>
+	</upstream>
+	<use>
+		<flag name="pulseaudio">Enable system volume control plugin using <pkg>sonicde-base/sonic-pulseaudio-library</pkg></flag>
+		<flag name="telephony">Enable telephony plugin using <pkg>sonicde-frameworks/sonic-frameworks-modemmanager</pkg></flag>
+	</use>
+</pkgmetadata>

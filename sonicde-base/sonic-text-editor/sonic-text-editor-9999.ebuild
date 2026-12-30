@@ -15,7 +15,7 @@ if [[ ${PV} == *9999* ]]; then
 else
 	SRC_URI="https://github.com/Sonic-DE/sonic-text-editor/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 	S="${WORKDIR}/sonic-text-editor-${PV}"
-	KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+	KEYWORDS="~amd64 ~arm64 ~ppc64 ~x86"
 fi
 
 DESCRIPTION="SonicDE text editors (Kate and KWrite) with plugins"
@@ -28,6 +28,7 @@ IUSE="+filebrowser lspclient +projects +snippets sql telemetry"
 # slot op: Uses Qt6::GuiPrivate for qtx11extras_p.h
 DEPEND="
 	dev-cpp/gpgmepp:=
+	dev-libs/kdsingleapplication:=
 	>=dev-qt/qtbase-${QTMIN}:6=[concurrent,dbus,gui,network,widgets,xml,X]
 	>=dev-qt/qtdeclarative-${QTMIN}:6
 	>=sonicde-frameworks/sonic-frameworks-app-info-${KFMIN}:6

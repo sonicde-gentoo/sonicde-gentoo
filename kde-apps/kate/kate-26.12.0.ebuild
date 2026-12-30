@@ -7,6 +7,6 @@ DESCRIPTION="File-free compatibility package for Sonic Text Editor (Kate)"
 HOMEPAGE="https://github.com/Sonic-DE/sonic-text-editor"
 LICENSE="metapackage"
 SLOT="6/6-sonicde"
-KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="~amd64 ~arm64 ~ppc64 ~x86"
 
-RDEPEND="~sonicde-base/sonic-text-editor-${PV}:6"
+RDEPEND="=sonicde-base/sonic-text-editor-${PV}*:6"

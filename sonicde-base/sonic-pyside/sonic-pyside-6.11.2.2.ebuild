@@ -23,7 +23,7 @@ RESTRICT="test"
 # optional Qt modules happen to be installed on the build host.
 RDEPEND="${PYTHON_DEPS}
 	!dev-python/pyside:6
-	=dev-qt/qtbase-$(ver_cut 1-3)*:6=[dbus,gui,network,widgets]
+	=dev-qt/qtbase-$(ver_cut 1-3)*:6=[dbus,gui,network,opengl,widgets]
 	=dev-qt/qtdeclarative-$(ver_cut 1-3)*:6=
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}=
@@ -51,7 +51,7 @@ src_configure() {
 	local mycmakeargs=(
 		-DBUILD_TESTS=OFF
 		-DFORCE_LIMITED_API=OFF
-		-DMODULES="Core;Gui;Widgets;Network;DBus;Qml;Quick"
+		-DMODULES="Core;Gui;Widgets;Network;DBus;OpenGL;Qml;Quick"
 		-DCMAKE_DISABLE_FIND_PACKAGE_Qt6Designer=ON
 		-DCMAKE_DISABLE_FIND_PACKAGE_Qt6RemoteObjects=ON
 		-DPython_EXECUTABLE="${PYTHON}"

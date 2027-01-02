@@ -44,7 +44,6 @@ COMMON_DEPEND="
 	>=sonicde-frameworks/sonic-frameworks-xml-gui-${KFMIN}:6
 	>=sonicde-frameworks/sonic-frameworks-barcode-${KFMIN}:6
 	>=sonicde-base/sonic-quick-image-editor-0.6.0:6
-	>=media-libs/opencv-4.7:=
 	x11-libs/libxcb
 	x11-libs/xcb-util
 	x11-libs/xcb-util-cursor

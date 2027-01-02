@@ -232,8 +232,9 @@ class MatrixReleasePackaging(unittest.TestCase):
             with self.subTest(dependency=atom):
                 self.assertIn(atom, portal)
         capture = release('sonic-screenies').read_text()
-        for atom in ('media-video/ffmpeg', 'media-libs/libpulse', 'media-libs/opencv-4.7'):
+        for atom in ('media-video/ffmpeg', 'media-libs/libpulse'):
             self.assertIn(atom, capture)
+        self.assertNotIn('media-libs/opencv', capture)
         self.assertNotIn('sonicde-base/sonic-pipewire', capture)
         self.assertNotIn('x11-libs/libXrandr', capture)
 
